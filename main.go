@@ -94,52 +94,59 @@ func createAdapter(ctx context.Context, name string, logger *zap.SugaredLogger) 
 	name = strings.ToUpper(strings.TrimSpace(name))
 	prefix := "EXCHANGES_" + name + "_"
 	env := func(key string) string { return os.Getenv(prefix + key) }
+	quote := exchanges.QuoteCurrency(env("QUOTE_CURRENCY"))
 
 	switch name {
 	case "BINANCE":
 		return binance.NewAdapter(ctx, binance.Options{
-			APIKey:    env("API_KEY"),
-			SecretKey: env("SECRET_KEY"),
-			Logger:    logger,
+			APIKey:        env("API_KEY"),
+			SecretKey:     env("SECRET_KEY"),
+			QuoteCurrency: quote,
+			Logger:        logger,
 		})
 	case "OKX":
-		adp := okx.NewAdapter(ctx, okx.Options{
-			APIKey:     env("API_KEY"),
-			SecretKey:  env("SECRET_KEY"),
-			Passphrase: env("PASSPHRASE"),
-			Logger:     logger,
+		return okx.NewAdapter(ctx, okx.Options{
+			APIKey:        env("API_KEY"),
+			SecretKey:     env("SECRET_KEY"),
+			Passphrase:    env("PASSPHRASE"),
+			QuoteCurrency: quote,
+			Logger:        logger,
 		})
-		return adp, nil
 	case "ASTER":
 		return aster.NewAdapter(ctx, aster.Options{
-			APIKey:    env("API_KEY"),
-			SecretKey: env("SECRET_KEY"),
-			Logger:    logger,
+			APIKey:        env("API_KEY"),
+			SecretKey:     env("SECRET_KEY"),
+			QuoteCurrency: quote,
+			Logger:        logger,
 		})
 	case "NADO":
 		return nado.NewAdapter(ctx, nado.Options{
 			PrivateKey:     env("PRIVATE_KEY"),
 			SubAccountName: env("SUB_ACCOUNT_NAME"),
+			QuoteCurrency:  quote,
 			Logger:         logger,
 		})
 	case "LIGHTER":
 		return lighter.NewAdapter(ctx, lighter.Options{
-			PrivateKey:   env("PRIVATE_KEY"),
-			AccountIndex: env("ACCOUNT_INDEX"),
-			KeyIndex:     env("KEY_INDEX"),
-			RoToken:      env("RO_TOKEN"),
-			Logger:       logger,
+			PrivateKey:    env("PRIVATE_KEY"),
+			AccountIndex:  env("ACCOUNT_INDEX"),
+			KeyIndex:      env("KEY_INDEX"),
+			RoToken:       env("RO_TOKEN"),
+			QuoteCurrency: quote,
+			Logger:        logger,
 		})
 	case "HYPERLIQUID":
 		return hyperliquid.NewAdapter(ctx, hyperliquid.Options{
-			PrivateKey:  env("PRIVATE_KEY"),
-			AccountAddr: env("ACCOUNT_ADDR"),
-			Logger:      logger,
+			PrivateKey:    env("PRIVATE_KEY"),
+			AccountAddr:   env("ACCOUNT_ADDR"),
+			QuoteCurrency: quote,
+			Logger:        logger,
 		})
 	case "STANDX":
 		return standx.NewAdapter(ctx, standx.Options{
-			PrivateKey: env("PRIVATE_KEY"),
-			Logger:     logger,
+			PrivateKey:    env("PRIVATE_KEY"),
+			QuoteCurrency: quote,
+			Logger:        logger,
 		})
 	default:
 		return nil, fmt.Errorf("unsupported exchange: %s (supported: BINANCE, OKX, ASTER, NADO, LIGHTER, HYPERLIQUID, STANDX)", name)

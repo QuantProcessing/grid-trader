@@ -51,6 +51,7 @@ go build -o grid-trader .
 
 ```bash
 cp .env.example .env
+vim .env
 # 编辑 .env 填入 API Key
 ```
 
@@ -91,15 +92,21 @@ cp .env.example .env
 
 支持 [exchanges](https://github.com/QuantProcessing/exchanges) 中的所有交易所：
 
-| 交易所 | 认证方式 |
-|--------|----------|
-| Binance | API Key + Secret |
-| OKX | API Key + Secret + Passphrase |
-| Aster | API Key + Secret |
-| Nado | Private Key |
-| Lighter | Private Key + Account/Key Index |
-| Hyperliquid | Private Key + 账户地址 |
-| StandX | Private Key |
+| 交易所 | 认证方式 | 默认报价币 |
+|--------|----------|------------|
+| Binance | API Key + Secret | USDT |
+| OKX | API Key + Secret + Passphrase | USDT |
+| Aster | API Key + Secret | USDC |
+| Nado | Private Key | USDT |
+| Lighter | Private Key + Account/Key Index | USDC |
+| Hyperliquid | Private Key + 账户地址 | USDC |
+| StandX | Private Key | DUSD |
+
+如需覆盖默认报价币种，设置环境变量：
+
+```bash
+EXCHANGES_BINANCE_QUOTE_CURRENCY=USDC
+```
 
 ## 架构
 

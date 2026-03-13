@@ -2,6 +2,8 @@ github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime v0.0.0-20251001021608
 github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime v0.0.0-20251001021608-1fe7b43fc4d6/go.mod h1:ioLG6R+5bUSO1oeGSDxOV3FADARuMoytZCSX6MEMQkI=
 github.com/QuantProcessing/exchanges v0.1.0 h1:aa+LaoBNyQ1emTOG2MGWF3/yDzeLqB9RKcL1CNcDmf0=
 github.com/QuantProcessing/exchanges v0.1.0/go.mod h1:ed3cXbGbYto2dW0EhcTEOxA0sBs4JoobIMASyIeoZzQ=
+github.com/QuantProcessing/exchanges v0.1.3 h1:KhlXdZXZRXphVOdvuPhRviXB/Kb6si3kLMMI7buQWzM=
+github.com/QuantProcessing/exchanges v0.1.3/go.mod h1:ed3cXbGbYto2dW0EhcTEOxA0sBs4JoobIMASyIeoZzQ=
 github.com/StackExchange/wmi v1.2.1 h1:VIkavFPXSjcnS+O8yTq7NI32k0R5Aj+v39y29VYDOSA=
 github.com/StackExchange/wmi v1.2.1/go.mod h1:rcmrprowKIVzvc+NUiLncP2uuArMWLCbu9SBzvHz7e8=
 github.com/bits-and-blooms/bitset v1.20.0 h1:2F+rfL86jE2d/bmw7OhqUg2Sj/1rURkBn3MdfoPyRVU=

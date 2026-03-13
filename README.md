@@ -51,6 +51,7 @@ Copy the environment template and add your exchange credentials:
 
 ```bash
 cp .env.example .env
+vim .env
 # Edit .env with your API keys
 ```
 
@@ -91,15 +92,21 @@ cp .env.example .env
 
 Any exchange supported by [exchanges](https://github.com/QuantProcessing/exchanges):
 
-| Exchange | Auth Type |
-|----------|-----------|
-| Binance | API Key + Secret |
-| OKX | API Key + Secret + Passphrase |
-| Aster | API Key + Secret |
-| Nado | Private Key |
-| Lighter | Private Key + Account/Key Index |
-| Hyperliquid | Private Key + Account Address |
-| StandX | Private Key |
+| Exchange | Auth Type | Default Quote |
+|----------|-----------|---------------|
+| Binance | API Key + Secret | USDT |
+| OKX | API Key + Secret + Passphrase | USDT |
+| Aster | API Key + Secret | USDC |
+| Nado | Private Key | USDT |
+| Lighter | Private Key + Account/Key Index | USDC |
+| Hyperliquid | Private Key + Account Address | USDC |
+| StandX | Private Key | DUSD |
+
+To override the default quote currency, set the environment variable:
+
+```bash
+EXCHANGES_BINANCE_QUOTE_CURRENCY=USDC
+```
 
 ## Architecture
 

@@ -3,7 +3,7 @@ module github.com/QuantProcessing/grid-trader
 go 1.26.0
 
 require (
-	github.com/QuantProcessing/exchanges v0.1.0
+	github.com/QuantProcessing/exchanges v0.1.3
 	github.com/joho/godotenv v1.5.1
 	github.com/shopspring/decimal v1.4.0
 	go.uber.org/zap v1.27.1
