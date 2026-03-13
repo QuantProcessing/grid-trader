@@ -1,0 +1,16 @@
+# Binary
+grid-trader
+*.exe
+
+# Environment (contains API keys)
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
